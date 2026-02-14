@@ -1,0 +1,974 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 导入现代字体 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--background-light);
+    /* 平滑滚动 */
+    scroll-behavior: smooth;
+}
+
+/* 颜色变量定义 */
+:root {
+    --primary-color: #3b82f6;
+    --primary-dark: #2563eb;
+    --secondary-color: #8b5cf6;
+    --accent-color: #ec4899;
+    --background-light: #f9fafb;
+    --background-white: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --border-light: #e5e7eb;
+    --border-medium: #d1d5db;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --border-radius-sm: 0.375rem;
+    --border-radius-md: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --border-radius-xl: 1rem;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 回到顶部按钮 */
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--primary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+    border: none;
+    font-size: 1.2rem;
+}
+
+.back-to-top:hover {
+    background: var(--primary-dark);
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: 0 12px 20px rgba(59, 130, 246, 0.3);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* 加载状态优化 */
+.loading {
+    text-align: center;
+    padding: 5rem;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 3px solid var(--border-light);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 错误状态样式 */
+.error {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #ef4444;
+    font-size: 1.1rem;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: var(--border-radius-lg);
+    margin: 2rem 0;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* 空状态样式 */
+.empty {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    background: var(--background-light);
+    border: 2px dashed var(--border-light);
+    border-radius: var(--border-radius-lg);
+    margin: 2rem 0;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* 工具提示样式 */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.875rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 1000;
+    margin-bottom: 0.5rem;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-4px);
+}
+
+/* 微交互效果 */
+.interactive {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.interactive:hover {
+    transform: translateY(-2px);
+}
+
+/* 卡片悬停效果增强 */
+.song-item {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* 卡片背景渐变效果 */
+.song-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.song-item:hover::after {
+    opacity: 1;
+}
+
+/* 卡片悬停3D效果 */
+.song-item:hover {
+    transform: translateY(-8px) scale(1.02) rotateX(2deg);
+}
+
+/* 卡片文字动画 */
+.song-item h3 {
+    position: relative;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.song-item:hover h3 {
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.song-item p {
+    position: relative;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.song-item:hover p {
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+/* 页面切换动画 */
+section {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+section:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 滚动动画效果 */
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 为不同元素添加不同的动画 */
+#song-list {
+    animation: slideInFromBottom 0.6s ease-out 0.2s both;
+}
+
+#lyric-detail {
+    animation: slideInFromRight 0.6s ease-out 0.2s both;
+}
+
+.detail-header {
+    animation: slideInFromLeft 0.6s ease-out 0.3s both;
+}
+
+.lyric-content {
+    animation: slideInFromBottom 0.8s ease-out 0.4s both;
+}
+
+/* 按钮脉冲效果 */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(59, 130, 246, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+.download-btn:hover {
+    animation: pulse 1.5s infinite;
+}
+
+/* 加载动画增强 */
+.loading {
+    text-align: center;
+    padding: 5rem;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 3px solid var(--border-light);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* 旋转动画 */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 呼吸动画 */
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* 应用于特定元素的呼吸效果 */
+header h1 {
+    animation: breathe 3s ease-in-out infinite;
+}
+
+/* 歌词文字动画 */
+.lyrics-text {
+    position: relative;
+    overflow: hidden;
+}
+
+.lyrics-text::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+    animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    20%, 100% {
+        left: 100%;
+    }
+}
+
+/* 头部样式 */
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z" fill="%23ffffff" fill-opacity="0.1" fill-rule="evenodd"/%3E%3C/svg%3E');
+    opacity: 0.5;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 700;
+    position: relative;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    position: relative;
+}
+
+/* 主内容区域 */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* 页面加载动画 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* 歌曲列表区域 */
+#song-list {
+    background: var(--background-white);
+    border-radius: var(--border-radius-xl);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-light);
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+#song-list h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 0.75rem;
+    font-weight: 600;
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.song-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.song-item {
+    background: var(--background-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-lg);
+    padding: 1.75rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease-out both;
+}
+
+/* 为每个歌曲项添加不同的动画延迟 */
+.song-item:nth-child(1) { animation-delay: 0.4s; }
+.song-item:nth-child(2) { animation-delay: 0.5s; }
+.song-item:nth-child(3) { animation-delay: 0.6s; }
+.song-item:nth-child(4) { animation-delay: 0.7s; }
+.song-item:nth-child(5) { animation-delay: 0.8s; }
+.song-item:nth-child(6) { animation-delay: 0.9s; }
+
+.song-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.song-item:hover::before {
+    left: 100%;
+}
+
+.song-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+    background: var(--background-white);
+}
+
+.song-item h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.song-item:hover h3 {
+    color: var(--primary-color);
+}
+
+.song-item p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.song-item:hover p {
+    color: var(--text-primary);
+}
+
+/* 加载状态 */
+.loading {
+    text-align: center;
+    padding: 5rem;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+/* 歌词详情区域 */
+#lyric-detail {
+    background: var(--background-white);
+    border-radius: var(--border-radius-xl);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--border-light);
+}
+
+.detail-header h2 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* 按钮样式 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.75rem;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+#back-btn {
+    background: var(--text-secondary);
+    color: white;
+    animation-delay: 0.4s;
+}
+
+#back-btn:hover {
+    background: var(--text-primary);
+}
+
+.download-btn {
+    background: var(--primary-color);
+    color: white;
+    animation-delay: 0.5s;
+}
+
+.download-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* 按钮图标效果 */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* 响应式动画调整 */
+@media (max-width: 768px) {
+    .btn {
+        animation: fadeInUp 0.6s ease-out 0.3s both;
+    }
+}
+
+/* 歌词内容 */
+.lyric-content {
+    background: var(--background-light);
+    border-radius: var(--border-radius-lg);
+    padding: 2.5rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    min-height: 400px;
+    border: 1px solid var(--border-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.lyric-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+.lyric-content h3 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.lyrics-text {
+    color: var(--text-secondary);
+    line-height: 2.2;
+    font-weight: 400;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.lyrics-text::first-line {
+    font-size: 1.15em;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.lyrics-text br {
+    margin-bottom: 0.5rem;
+}
+
+/* 歌词动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lyric-content {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.lyrics-text {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none;
+}
+
+/* 页脚样式 */
+footer {
+    background: var(--text-primary);
+    color: white;
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 3rem;
+    border-top: 4px solid var(--primary-color);
+}
+
+footer p {
+    opacity: 0.8;
+    font-size: 0.95rem;
+}
+
+/* 响应式设计优化 */
+/* 平板设备 */
+@media (max-width: 768px) {
+    /* 头部调整 */
+    header {
+        padding: 2.5rem 1rem;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    header p {
+        font-size: 1.1rem;
+    }
+    
+    /* 主内容区域 */
+    main {
+        margin: 1rem;
+        padding: 0;
+    }
+    
+    /* 容器调整 */
+    #song-list,
+    #lyric-detail {
+        padding: 1.75rem;
+        border-radius: var(--border-radius-lg);
+    }
+    
+    /* 歌曲列表 */
+    .song-container {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.25rem;
+    }
+    
+    .song-item {
+        padding: 1.5rem;
+    }
+    
+    /* 详情页头部 */
+    .detail-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .detail-header h2 {
+        font-size: 1.6rem;
+        text-align: center;
+    }
+    
+    /* 按钮调整 */
+    .btn {
+        width: 100%;
+        text-align: center;
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    /* 歌词内容 */
+    .lyric-content {
+        padding: 1.75rem;
+        min-height: 350px;
+    }
+    
+    .lyrics-text {
+        font-size: 1rem;
+        line-height: 2;
+    }
+    
+    /* 页脚调整 */
+    footer {
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+}
+
+/* 移动设备 */
+@media (max-width: 480px) {
+    /* 头部调整 */
+    header {
+        padding: 2rem 1rem;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    /* 主内容区域 */
+    main {
+        margin: 0.75rem;
+    }
+    
+    /* 容器调整 */
+    #song-list,
+    #lyric-detail {
+        padding: 1.5rem;
+        border-radius: var(--border-radius-md);
+    }
+    
+    /* 标题调整 */
+    #song-list h2,
+    #lyric-detail h2 {
+        font-size: 1.5rem;
+        padding-bottom: 0.5rem;
+    }
+    
+    /* 歌曲列表 */
+    .song-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .song-item {
+        padding: 1.25rem;
+        border-radius: var(--border-radius-md);
+    }
+    
+    .song-item h3 {
+        font-size: 1.15rem;
+    }
+    
+    .song-item p {
+        font-size: 0.9rem;
+    }
+    
+    /* 歌词内容 */
+    .lyric-content {
+        padding: 1.5rem;
+        font-size: 0.95rem;
+        min-height: 300px;
+    }
+    
+    .lyrics-text {
+        font-size: 0.95rem;
+        line-height: 1.9;
+    }
+    
+    /* 按钮调整 */
+    .btn {
+        padding: 0.9rem 1.25rem;
+        font-size: 0.95rem;
+    }
+    
+    /* 加载状态 */
+    .loading {
+        padding: 3rem 1rem;
+        font-size: 1rem;
+    }
+    
+    /* 页脚调整 */
+    footer {
+        padding: 1.75rem;
+        margin-top: 2rem;
+    }
+    
+    footer p {
+        font-size: 0.9rem;
+    }
+}
+
+/* 小屏幕移动设备 */
+@media (max-width: 360px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+    
+    header p {
+        font-size: 0.95rem;
+    }
+    
+    #song-list,
+    #lyric-detail {
+        padding: 1.25rem;
+    }
+    
+    .song-item {
+        padding: 1rem;
+    }
+    
+    .lyric-content {
+        padding: 1.25rem;
+        font-size: 0.9rem;
+    }
+    
+    .lyrics-text {
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .song-item {
+        transition: all 0.2s ease;
+    }
+    
+    .song-item:hover {
+        transform: translateY(-4px) scale(1.01);
+    }
+    
+    .btn {
+        transition: all 0.2s ease;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px) scale(1.01);
+    }
+    
+    /* 增大触摸目标 */
+    .song-item {
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .btn {
+        min-height: 48px;
+        min-width: 48px;
+    }
+}

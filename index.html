@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华晨宇歌词集</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>华晨宇歌词集</h1>
+        <p>收集和分享华晨宇的经典歌词</p>
+    </header>
+    
+    <main>
+        <section id="song-list">
+            <h2>歌曲列表</h2>
+            <div class="song-container" id="song-container">
+                <!-- 歌曲列表将通过JavaScript动态生成 -->
+                <div class="loading">加载中...</div>
+            </div>
+        </section>
+        
+        <section id="lyric-detail" class="hidden">
+            <div class="detail-header">
+                <h2 id="detail-title"></h2>
+                <button id="back-btn" class="btn">返回列表</button>
+                <a id="download-link" class="btn download-btn" href="#" download>
+                    下载歌词
+                </a>
+            </div>
+            <div class="lyric-content" id="lyric-content">
+                <!-- 歌词内容将通过JavaScript动态生成 -->
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>© 2024 华晨宇歌词集 | 仅供个人学习使用</p>
+    </footer>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

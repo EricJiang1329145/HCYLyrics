@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>华晨宇歌词集 - 手机版</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <h1>华晨宇歌词集</h1>
+            <p>手机版</p>
+        </div>
+    </header>
+    
+    <!-- 主内容区域 -->
+    <main class="mobile-main">
+        <!-- 歌曲列表 -->
+        <section id="song-list" class="mobile-section">
+            <div class="section-header">
+                <h2>歌曲列表</h2>
+            </div>
+            <div class="song-container" id="song-container">
+                <div class="loading">加载中...</div>
+            </div>
+        </section>
+        
+        <!-- 歌词详情 -->
+        <section id="lyric-detail" class="mobile-section hidden">
+            <div class="detail-header">
+                <button id="back-btn" class="btn back-btn">
+                    ← 返回
+                </button>
+                <h2 id="detail-title"></h2>
+            </div>
+            <div class="lyric-content" id="lyric-content">
+                <div class="loading">加载中...</div>
+            </div>
+            <div class="detail-footer">
+                <a id="download-link" class="btn download-btn" href="#" download>
+                    下载歌词
+                </a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 底部导航 -->
+    <footer class="mobile-footer">
+        <p>© 2024 华晨宇歌词集</p>
+    </footer>
+    
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" aria-label="回到顶部">↑</button>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

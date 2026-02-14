@@ -1,0 +1,17 @@
+{
+  "name": "huachenyu-lyrics",
+  "version": "1.0.0",
+  "description": "华晨宇歌词静态网站",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "lyrics",
+    "huachenyu",
+    "static-site"
+  ],
+  "author": "",
+  "license": "MIT"
+}
